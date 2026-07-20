@@ -38,7 +38,7 @@ $adresse    = "Rouiba, Alger";
   --nav-beige:  #F1E4CC;
   --nav-text:   #1C1315;
   --nav-green:  var(--gold);
-  --signature-green: #6E1423;;
+  --signature-green: #33513E;
 
   --radius-lg: 36px;
   --radius-md: 18px;
@@ -90,11 +90,19 @@ img{ max-width:100%; display:block; }
   font-style:normal;
   font-weight:400;
   letter-spacing:0.01em;
-  white-space:nowrap;
   line-height:1;
+  min-width:0;
+  flex:1 1 auto;
+  overflow:hidden;
+}
+.brand-signature .brand-text{
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  min-width:0;
 }
 .brand-signature .word-dark{ color: var(--nav-text); }
-.brand-signature .word-green{ color: var(--signature-green); }
+.brand-signature .word-green{ color: var(--garnet); }
 .brand-logo-img{
   width:60px;
   height:60px;
@@ -113,6 +121,39 @@ img{ max-width:100%; display:block; }
   -ms-overflow-style:none;
 }
 .nav-links::-webkit-scrollbar{ display:none; }
+.nav-toggle{
+  display:none;
+  width:38px; height:38px;
+  border:none;
+  background:transparent;
+  cursor:pointer;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:6px;
+  flex-shrink:0;
+  z-index:1600;
+  padding:0;
+}
+.nav-toggle span{
+  display:block;
+  width:26px; height:2px;
+  background: var(--nav-text);
+  border-radius:2px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.nav-toggle.active span:nth-child(1){ transform:translateY(8px) rotate(45deg); }
+.nav-toggle.active span:nth-child(2){ opacity:0; }
+.nav-toggle.active span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); }
+.nav-overlay{
+  display:none;
+  position:fixed; inset:0;
+  background: rgba(28,19,21,0.45);
+  z-index:1400;
+  opacity:0;
+  transition: opacity 0.3s ease;
+}
+.nav-overlay.active{ display:block; opacity:1; }
 .nav-links a{
   font-size:0.86rem;
   font-weight:500;
@@ -210,7 +251,7 @@ img{ max-width:100%; display:block; }
   font-size:0.92rem;
 }
 
-.hero-video-block{ position:relative; width:400px; flex-shrink:0; }
+.hero-video-block{ position:relative; width:400px; max-width:100%; flex-shrink:0; }
 .hero-video-block::before{
   content:'';
   position:absolute;
@@ -235,6 +276,7 @@ img{ max-width:100%; display:block; }
   width:100%;
   height:480px;
   object-fit:cover;
+  display:block;
   border-radius:50px;
   border:8px solid var(--white);
   box-shadow: var(--shadow-soft);
@@ -494,16 +536,35 @@ footer .foot-logo{
 }
 
 @media (max-width:720px){
-  .navbar{ padding:14px 4%; gap:10px; }
-  .nav-links{ gap:16px; }
-  .nav-links a{ font-size:0.75rem; }
-  .nav-cta{ padding:8px 16px; font-size:0.75rem; }
+  .navbar{ padding:14px 4%; gap:10px; align-items:center; flex-wrap:nowrap; }
+  .nav-toggle{ display:flex; }
+  .nav-links{
+    position:fixed;
+    top:0; right:-100%;
+    height:100vh;
+    width:76%;
+    max-width:320px;
+    background: var(--nav-beige);
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:26px;
+    padding:40px 38px;
+    box-shadow:-14px 0 40px rgba(28,19,21,0.2);
+    transition: right 0.4s ease;
+    overflow-x:visible;
+    z-index:1500;
+  }
+  .nav-links.active{ right:0; }
+  .nav-links a{ font-size:1.05rem; letter-spacing:0.02em; }
+  .nav-cta{ margin-top:6px; }
   .brand-signature{ font-size:1.7rem; }
   .brand-logo-img{ width:40px; height:40px; }
   .hero-text h1{ font-size:2.4rem; }
   .section-card{ padding:46px 6%; border-radius:24px; }
   .section-head h2{ font-size:1.7rem; }
-  .hero-video-block video{ height:340px; }
+  .hero-video-block{ width:100%; max-width:380px; margin:0 auto; }
+  .hero-video-block video{ width:100%; height:360px; }
   .hero-video-block::before{ border-radius:36px; }
   .hero-video-block::after{ width:80px; height:80px; }
   .gallery-item{ flex:0 0 260px; }
@@ -514,6 +575,12 @@ footer .foot-logo{
   *{ transition:none !important; animation:none !important; }
 }
 
+@media (max-width:400px){
+  .brand-signature{ font-size:1.3rem; gap:8px; }
+  .brand-logo-img{ width:32px; height:32px; }
+  .navbar{ padding:12px 4%; }
+}
+
 </style>
 </head>
 <body>
@@ -521,9 +588,13 @@ footer .foot-logo{
 <nav class="navbar" id="navbar">
   <a href="#accueil" class="brand-signature">
     <img src="images/logo.jpg" alt="Renaissance Clinique" class="brand-logo-img">
-    <span><span class="word-dark">Renaissance</span> <span class="word-green">Clinique</span></span>
+    <span class="brand-text"><span class="word-dark">Renaissance</span> <span class="word-green">Clinique</span></span>
   </a>
-  <ul class="nav-links">
+  <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-overlay" id="navOverlay"></div>
+  <ul class="nav-links" id="navLinks">
     <li><a href="#accueil">Accueil</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#tarifs">Tarifs</a></li>
@@ -546,7 +617,9 @@ footer .foot-logo{
       </div>
     </div>
     <div class="hero-video-block">
-      <video src="videos/vd" autoplay muted loop playsinline></video>
+      <video autoplay muted loop playsinline poster="images/clinique.jpg">
+        <source src="videos/vd.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </header>
@@ -877,6 +950,30 @@ const navbar = document.getElementById('navbar');
 window.addEventListener('scroll', () => {
   if (window.scrollY > 40) navbar.style.boxShadow = '0 8px 30px rgba(28,19,21,0.15)';
 });
+
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+const navOverlay = document.getElementById('navOverlay');
+
+function openMenu(){
+  navLinks.classList.add('active');
+  navOverlay.classList.add('active');
+  navToggle.classList.add('active');
+  navToggle.setAttribute('aria-expanded', 'true');
+  document.body.style.overflow = 'hidden';
+}
+function closeMenu(){
+  navLinks.classList.remove('active');
+  navOverlay.classList.remove('active');
+  navToggle.classList.remove('active');
+  navToggle.setAttribute('aria-expanded', 'false');
+  document.body.style.overflow = '';
+}
+navToggle.addEventListener('click', () => {
+  navLinks.classList.contains('active') ? closeMenu() : openMenu();
+});
+navOverlay.addEventListener('click', closeMenu);
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
 
 function scrollGallery(direction){
   const track = document.getElementById('galleryTrack');
