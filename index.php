@@ -1,25 +1,27 @@
 <?php
-// RENAISSANCE CLINIQUE — index.php
-$tel_fixe   = "+213 792 91 91 02";
-$tel_mobile = "+213 552 71 49 40";
-$whatsapp   = "213670121286"; // format international pour lien wa.me
-$whatsapp_display = "+213 670 12 12 86";
-$email      = "dr.kessab@renaissance-clinique.com";
-$insta_url  = "https://www.instagram.com/renaissance__clinique/";
-$fb_url     = "https://www.facebook.com/dr.renaissanceclinique/";
-$adresse    = "Rouiba, Alger";
+// OUMNIA CLINIC — index.php
+$tel_fixe   = "+213 560 02 32 56";
+$tel_mobile = "+213 560 02 32 56";
+$whatsapp   = "213560023256"; // format international pour lien wa.me
+$whatsapp_display = "+213 560 02 32 56";
+$email      = "contact@oumniaclinic.com";
+$insta_url  = "https://www.instagram.com/oumnia_clinic/";
+$fb_url     = "https://www.facebook.com/oumnia_clinic/";
+$adresse    = "Sidi Yahia, Alger";
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Renaissance Clinique — Dr Asma Kessab, Rouiba</title>
-<meta name="description" content="Renaissance Clinique — médecine esthétique, épilation laser et dermatologie à Rouiba, par le Dr Asma Kessab.">
+<title>Oumnia Clinic — Sidi Yahia</title>
+<meta name="description" content="Oumnia Clinic — médecine esthétique, épilation laser et dermatologie à Sidi Yahia.">
 <link rel="icon" type="image/jpeg" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600;700&family=Ms+Madi&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Didot&display=swap');
 
 :root{
   --cream:      #FBF7F2;
@@ -31,14 +33,8 @@ $adresse    = "Rouiba, Alger";
   --text-soft:  #6B5A5C;
   --white:      #FFFFFF;
 
-  --font-display: 'Cormorant Garamond', serif;
   --font-body:    'Jost', sans-serif;
-  --font-signature: 'Ms Madi', cursive;
-
-  --nav-beige:  #F1E4CC;
-  --nav-text:   #1C1315;
-  --nav-green:  var(--gold);
-  --signature-green: #33513E;
+  --font-titre:   'Didot', 'Bodoni', 'Bodoni MT', 'Didot LT STD', 'Hoefler Text', 'Garamond', 'Times New Roman', serif;
 
   --radius-lg: 36px;
   --radius-md: 18px;
@@ -54,7 +50,7 @@ body{
   background: var(--cream);
   position:relative;
 }
-h1,h2,h3, .brand-signature{ font-family: var(--font-display); }
+h1,h2,h3{ font-family: var(--font-titre); }
 a{ text-decoration:none; color:inherit; }
 ul{ list-style:none; }
 img{ max-width:100%; display:block; }
@@ -69,7 +65,7 @@ img{ max-width:100%; display:block; }
   display:block;
 }
 
-/* ============ NAVBAR — always solid, always visible, no burger ============ */
+/* ============ NAVBAR — transparent, moderne, sans logo ============ */
 .navbar{
   position:fixed;
   top:0; left:0; right:0;
@@ -77,20 +73,28 @@ img{ max-width:100%; display:block; }
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:16px 6%;
-  background: var(--nav-beige);
-  box-shadow: 0 8px 30px rgba(28,19,21,0.08);
+  padding:20px 6%;
+  background: rgba(251, 247, 242, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(110, 20, 35, 0.06);
   gap:20px;
+  transition: all 0.3s ease;
+}
+.navbar.scrolled{
+  background: rgba(251, 247, 242, 0.96);
+  box-shadow: 0 4px 30px rgba(28,19,21,0.06);
+  padding: 14px 6%;
 }
 .brand-signature{
   display:flex;
   align-items:center;
-  gap:14px;
-  font-family: var(--font-signature);
-  font-size:2.7rem;
+  gap:0;
+  font-family: var(--font-titre);
+  font-size:2.4rem;
   font-style:normal;
-  font-weight:400;
-  letter-spacing:0.01em;
+  font-weight:700;
+  letter-spacing:0.04em;
   line-height:1;
   min-width:0;
   flex:1 1 auto;
@@ -102,16 +106,19 @@ img{ max-width:100%; display:block; }
   text-overflow:ellipsis;
   min-width:0;
 }
-.brand-signature .word-dark{ color: var(--nav-text); }
-.brand-signature .word-green{ color: var(--garnet); }
-.brand-logo-img{
-  width:60px;
-  height:60px;
-  border-radius:50%;
-  object-fit:cover;
-  object-position:center;
-  border:none;
-  flex-shrink:0;
+.brand-signature .word-dark{ 
+  color: var(--nav-text);
+  background: linear-gradient(135deg, #1C1315 0%, #6E1423 60%, #C7A567 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.brand-signature .word-green{ 
+  color: var(--garnet);
+  background: linear-gradient(135deg, #6E1423 0%, #8C1F2E 50%, #C7A567 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .nav-links{
   display:flex;
@@ -126,7 +133,7 @@ img{ max-width:100%; display:block; }
   font-size:0.86rem;
   font-weight:500;
   letter-spacing:0.03em;
-  color: var(--nav-text);
+  color: var(--text-dark);
   white-space:nowrap;
   flex-shrink:0;
   position:relative;
@@ -137,21 +144,27 @@ img{ max-width:100%; display:block; }
   content:'';
   position:absolute;
   bottom:-2px; left:0;
-  width:0; height:1.5px;
-  background: var(--nav-green);
-  transition:width 0.3s ease;
+  width:0; height:2px;
+  background: var(--garnet);
+  transition:width 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 .nav-links a:hover::after{ width:100%; }
-.nav-links a:hover{ color: var(--nav-green); }
+.nav-links a:hover{ color: var(--garnet); }
 .nav-cta{
   background: var(--garnet);
   color: var(--white) !important;
-  padding:9px 22px;
+  padding:10px 26px;
   border-radius:30px;
-  font-weight:700;
+  font-weight:600;
+  transition: all 0.3s ease;
 }
 .nav-cta::after{ display:none; }
-.nav-cta:hover{ color: var(--white) !important; }
+.nav-cta:hover{
+  background: var(--garnet-2);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(110,20,35,0.25);
+  color: var(--white) !important;
+}
 
 /* ============ HERO — layered offset panel behind the video ============ */
 .hero{
@@ -177,12 +190,19 @@ img{ max-width:100%; display:block; }
 .hero-text{ max-width:480px; }
 .hero-text .eyebrow{ font-size:0.8rem; }
 .hero-text h1{
-  font-size:3.4rem;
+  font-family: var(--font-titre);
+  font-size:4.2rem;
   font-weight:700;
-  font-style:italic;
+  font-style:normal;
   color: var(--garnet);
   line-height:1.1;
   margin-bottom:20px;
+  letter-spacing:0.04em;
+  text-shadow: 0 2px 15px rgba(110,20,35,0.08);
+  background: linear-gradient(135deg, #6E1423 0%, #8C1F2E 40%, #C7A567 80%, #6E1423 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .hero-text .doctor-name{
   font-size:1.1rem;
@@ -262,13 +282,17 @@ img{ max-width:100%; display:block; }
 }
 .section-head{ text-align:left; max-width:640px; margin:0 0 46px; }
 .section-head h2{
-  font-family: var(--font-body);
-  font-size:2.6rem;
-  font-weight:800;
-  color: var(--text-dark);
+  font-family: var(--font-titre);
+  font-size:3.4rem;
+  font-weight:700;
   font-style:normal;
-  text-transform:uppercase;
-  letter-spacing:0.02em;
+  color: var(--garnet);
+  letter-spacing:0.04em;
+  text-shadow: 0 2px 15px rgba(110,20,35,0.06);
+  background: linear-gradient(135deg, #6E1423 0%, #8C1F2E 40%, #C7A567 80%, #6E1423 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 .section-head p{
   color: var(--text-soft);
@@ -293,7 +317,19 @@ img{ max-width:100%; display:block; }
 .service-photo img{ width:100%; height:100%; object-fit:cover; transition:transform 0.5s ease; }
 .service-card:hover .service-photo img{ transform:scale(1.08); }
 .service-body{ padding:24px 22px 28px; text-align:left; }
-.service-body h3{ font-size:1.3rem; font-weight:700; color:var(--text-dark); margin-bottom:12px; }
+.service-body h3{
+  font-family: var(--font-titre);
+  font-size:1.5rem;
+  font-weight:700;
+  font-style:normal;
+  color: var(--garnet);
+  margin-bottom:12px;
+  letter-spacing:0.03em;
+  background: linear-gradient(135deg, #6E1423 0%, #C7A567 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 .btn-details{
   display:inline-block;
   background: var(--garnet);
@@ -306,6 +342,7 @@ img{ max-width:100%; display:block; }
   border:none;
   cursor:pointer;
   font-family: var(--font-body);
+  -webkit-text-fill-color: white;
 }
 .service-body p{ font-size:0.88rem; color:var(--text-soft); line-height:1.6; }
 
@@ -317,12 +354,12 @@ img{ max-width:100%; display:block; }
   border-bottom:1px dashed rgba(110,20,35,0.2);
 }
 .tarif-row:last-child{ border-bottom:none; }
-.tarif-row .tarif-name{ font-family:var(--font-display); font-style:italic; font-size:1.15rem; color:var(--text-dark); }
+.tarif-row .tarif-name{ font-family:var(--font-titre); font-weight:700; font-size:1.15rem; color:var(--text-dark); }
 .tarif-row .tarif-price{ font-weight:700; color:var(--garnet); white-space:nowrap; padding-left:16px; }
 .tarif-row .tarif-price.placeholder{ color:var(--text-soft); font-weight:500; font-style:italic; font-size:0.85rem; }
 .tarif-row .tarif-price .old-price{ text-decoration:line-through; color:var(--text-soft); font-size:0.78rem; font-weight:400; margin-right:8px; }
 .tarif-pack{ padding:16px 6px; border-bottom:1px dashed rgba(110,20,35,0.2); }
-.tarif-pack .tarif-name{ font-family:var(--font-display); font-style:italic; font-size:1.15rem; color:var(--text-dark); display:block; margin-bottom:10px; }
+.tarif-pack .tarif-name{ font-family:var(--font-titre); font-weight:700; font-size:1.15rem; color:var(--text-dark); display:block; margin-bottom:10px; }
 .tarif-pack .pack-row{ display:flex; justify-content:space-between; font-size:0.88rem; padding:4px 0; }
 .tarif-pack .pack-row .old-price{ text-decoration:line-through; color:var(--text-soft); font-size:0.78rem; margin-right:8px; }
 .tarif-pack .pack-row .new-price{ color:var(--garnet); font-weight:700; }
@@ -434,7 +471,19 @@ img{ max-width:100%; display:block; }
   color: var(--garnet);
   display:flex; align-items:center; justify-content:center;
 }
-.modal-box h3{ font-size:1.6rem; font-weight:700; color:var(--garnet); margin-bottom:8px; }
+.modal-box h3{
+  font-family: var(--font-titre);
+  font-size:2.2rem;
+  font-weight:700;
+  font-style:normal;
+  color: var(--garnet);
+  margin-bottom:8px;
+  letter-spacing:0.03em;
+  background: linear-gradient(135deg, #6E1423 0%, #C7A567 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
 .modal-box .modal-sub{ font-size:0.85rem; color:var(--text-soft); margin-bottom:22px; }
 .modal-list{ display:flex; flex-direction:column; gap:12px; margin-bottom:22px; }
 .modal-list .modal-item{
@@ -460,13 +509,39 @@ img{ max-width:100%; display:block; }
   border-radius:30px;
   font-weight:700;
   font-size:0.88rem;
+  -webkit-text-fill-color: white;
 }
 
-.about-grid{ display:grid; grid-template-columns: 1fr 1.1fr; gap:50px; align-items:center; }
-.about-photo{ border-radius: var(--radius-md); overflow:hidden; box-shadow: var(--shadow-soft); }
-.about-photo img{ width:100%; height:420px; object-fit:cover; }
-.about-text p{ font-size:1rem; color: var(--text-soft); line-height:1.8; margin-bottom:18px; }
-.about-text .doctor-tag{
+/* ============ DOCTEUR SECTION ============ */
+.docteur-grid{
+  display:grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap:50px;
+  align-items:center;
+}
+.docteur-photo{
+  border-radius: var(--radius-md);
+  overflow:hidden;
+  box-shadow: var(--shadow-soft);
+  position:relative;
+}
+.docteur-photo::after{
+  content:'';
+  position:absolute;
+  bottom:0; left:0; right:0;
+  height:40%;
+  background: linear-gradient(to top, var(--garnet), transparent);
+  opacity:0.08;
+  pointer-events:none;
+}
+.docteur-photo img{
+  width:100%;
+  height:520px;
+  object-fit:cover;
+  display:block;
+}
+.docteur-text{ padding:10px 0; }
+.docteur-text .doctor-tag{
   display:inline-block;
   background: var(--beige);
   color: var(--garnet);
@@ -475,6 +550,46 @@ img{ max-width:100%; display:block; }
   font-weight:600;
   font-size:0.85rem;
   margin-bottom:20px;
+}
+.docteur-text h3{
+  font-family: var(--font-titre);
+  font-size:2.6rem;
+  font-weight:700;
+  font-style:normal;
+  color: var(--garnet);
+  margin-bottom:6px;
+  letter-spacing:0.03em;
+  background: linear-gradient(135deg, #6E1423 0%, #C7A567 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.docteur-text .doctor-title{
+  font-size:1rem;
+  font-weight:500;
+  color: var(--garnet);
+  margin-bottom:18px;
+}
+.docteur-text p{
+  font-size:1rem;
+  color: var(--text-soft);
+  line-height:1.8;
+  margin-bottom:16px;
+}
+.docteur-text .doctor-specialites{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:16px;
+}
+.docteur-text .doctor-specialites span{
+  background: var(--cream);
+  color: var(--text-dark);
+  padding:6px 18px;
+  border-radius:20px;
+  font-size:0.82rem;
+  font-weight:500;
+  border:1px solid var(--beige);
 }
 
 .contact-grid{ display:grid; grid-template-columns: 1fr 1fr; gap:50px; align-items:stretch; }
@@ -510,27 +625,28 @@ img{ max-width:100%; display:block; }
 
 footer{ text-align:center; padding:36px 6% 30px; color: var(--text-soft); font-size:0.82rem; }
 footer .foot-logo{
-  font-family: var(--font-display);
-  font-style:italic;
+  font-family: var(--font-titre);
   font-weight:700;
   color: var(--garnet);
-  font-size:1.3rem;
+  font-size:1.8rem;
   margin-bottom:8px;
   display:block;
+  background: linear-gradient(135deg, #6E1423 0%, #C7A567 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 @media (max-width:1024px){
-  .about-grid{ grid-template-columns:1fr; }
-  .about-photo img{ height:320px; }
   .contact-grid{ grid-template-columns:1fr; }
+  .docteur-grid{ grid-template-columns:1fr; }
+  .docteur-photo img{ height:400px; }
 }
 
 @media (max-width:860px){
   .hero-inner{ flex-direction:column; }
   .hero-text{ max-width:100%; text-align:left; }
   .hero-video-block{ width:100%; max-width:380px; margin:0 auto; }
-  .service-row, .service-row.reverse{ flex-direction:column; align-items:stretch; }
-  .service-row .service-photo{ flex:none; width:100%; }
   .gallery-arrow.prev{ left:4px; }
   .gallery-arrow.next{ right:4px; }
   .gallery-arrow{ width:38px; height:38px; }
@@ -541,11 +657,9 @@ footer .foot-logo{
     flex-direction:column;
     align-items:center;
     gap:14px;
-    padding:16px 5% 16px;
-    height:auto;
+    padding:16px 5%;
   }
-  .brand-signature{ font-size:1.9rem; flex:none; }
-  .brand-logo-img{ width:46px; height:46px; }
+  .brand-signature{ font-size:1.8rem; flex:none; }
   .hero{ padding-top:200px; }
   .nav-links{
     display:flex;
@@ -560,15 +674,14 @@ footer .foot-logo{
   }
   .nav-links a{ font-size:0.82rem; }
   .nav-cta{ padding:8px 18px; font-size:0.78rem; }
-  .hero-text h1{ font-size:2.4rem; }
+  .hero-text h1{ font-size:2.8rem; }
   .section-card{ padding:46px 6%; border-radius:24px; }
-  .section-head h2{ font-size:1.7rem; }
+  .section-head h2{ font-size:2.2rem; }
   .hero-video-block{ width:100%; max-width:380px; margin:0 auto; }
   .hero-video-block video{ width:100%; height:360px; }
   .hero-video-block::before{ border-radius:36px; }
   .hero-video-block::after{ width:80px; height:80px; }
 
-  /* Galerie : une seule photo centrée, plein écran au clic */
   .gallery-track{
     padding:0 8%;
     scroll-snap-type:x mandatory;
@@ -578,6 +691,9 @@ footer .foot-logo{
   .gallery-arrow{ width:40px; height:40px; }
   .gallery-arrow.prev{ left:2px; }
   .gallery-arrow.next{ right:2px; }
+
+  .docteur-photo img{ height:340px; }
+  .docteur-text h3{ font-size:2rem; }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -585,13 +701,15 @@ footer .foot-logo{
 }
 
 @media (max-width:400px){
-  .brand-signature{ font-size:1.4rem; gap:8px; }
-  .brand-logo-img{ width:36px; height:36px; }
+  .brand-signature{ font-size:1.4rem; }
   .navbar{ padding:14px 4%; }
   .nav-links{ gap:8px 12px; }
   .nav-links a{ font-size:0.76rem; }
   .gallery-item{ flex:0 0 88%; }
   .gallery-item img{ height:280px; }
+  .docteur-photo img{ height:280px; }
+  .hero-text h1{ font-size:2.2rem; }
+  .section-head h2{ font-size:1.8rem; }
 }
 
 </style>
@@ -600,15 +718,14 @@ footer .foot-logo{
 
 <nav class="navbar" id="navbar">
   <a href="#accueil" class="brand-signature">
-    <img src="images/logo.jpg" alt="Renaissance Clinique" class="brand-logo-img">
-    <span class="brand-text"><span class="word-dark">Renaissance</span> <span class="word-green">Clinique</span></span>
+    <span class="brand-text"><span class="word-dark">Oumnia</span> <span class="word-green">Clinic</span></span>
   </a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#accueil">Accueil</a></li>
     <li><a href="#services">Services</a></li>
     <li><a href="#tarifs">Tarifs</a></li>
     <li><a href="#galerie">Galerie</a></li>
-    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#docteur">Le Docteur</a></li>
     <li><a href="#contact" class="nav-cta">Contact</a></li>
   </ul>
 </nav>
@@ -617,8 +734,8 @@ footer .foot-logo{
   <div class="hero-inner">
     <div class="hero-text">
       <span class="eyebrow">Médecine esthétique &amp; dermatologie</span>
-      <h1>Renaissance<br>Clinique</h1>
-      <p class="doctor-name">Dr Asma Kessab — Rouiba, Alger</p>
+      <h1>Oumnia Clinic</h1>
+      <p class="doctor-name">Dr Lynda Oumnia — Sidi Yahia, Alger</p>
       <p class="desc">Épilation laser, soins du visage et injections anti-âge, dans un cadre médical rigoureux et une prise en charge personnalisée.</p>
       <div class="hero-cta-row">
         <a href="https://wa.me/<?= $whatsapp ?>" target="_blank" rel="noopener" class="btn-primary">Prendre rendez-vous</a>
@@ -633,6 +750,44 @@ footer .foot-logo{
   </div>
 </header>
 
+<!-- ============ DOCTEUR SECTION ============ -->
+<section class="section-wrap" id="docteur">
+  <div class="section-card">
+    <div class="section-head">
+      <span class="eyebrow">Notre médecin</span>
+      <h2>Le Docteur</h2>
+      <p>Une expertise médicale au service de votre beauté et de votre bien-être.</p>
+    </div>
+
+    <div class="docteur-grid">
+      <div class="docteur-photo">
+        <img src="images/oumnia.jpg" alt="Dr Lynda Oumnia - Médecin esthétique et nutritionniste">
+      </div>
+      <div class="docteur-text">
+        <span class="doctor-tag">Health/Beauty</span>
+        <h3>Dr Lynda Oumnia</h3>
+        <p class="doctor-title">Médecin Esthétique | Nutritionniste</p>
+        <p>
+          Le Dr Lynda Oumnia est une médecin esthétique et nutritionniste passionnée par l'harmonie entre le bien-être intérieur et la beauté extérieure.
+        </p>
+        <p>
+          Forte de plusieurs années d'expérience dans les domaines de la médecine esthétique et de la nutrition, elle accompagne chaque patient avec une approche globale et personnalisée. Son objectif : révéler le meilleur de vous-même, en alliant techniques innovantes et conseils nutritionnels adaptés.
+        </p>
+        <p>
+          Membre de sociétés savantes et en veille permanente sur les dernières avancées médicales, le Dr Oumnia place la sécurité et la satisfaction de ses patients au cœur de sa pratique.
+        </p>
+        <div class="doctor-specialites">
+          <span>Médecine Esthétique</span>
+          <span>Nutrition</span>
+          <span>Épilation Laser</span>
+          <span>Injections Anti-Âge</span>
+          <span>Soins de la Peau</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section-wrap" id="services">
   <div class="section-card">
     <div class="section-head">
@@ -646,6 +801,7 @@ footer .foot-logo{
       <div class="service-card">
         <div class="service-photo"><img src="images/epilation-laser.jpg" alt="Épilation définitive au laser"></div>
         <div class="service-body">
+          <h3>Épilation Laser</h3>
           <button class="btn-details" onclick="openModal('modal-epilation')">Détails</button>
           <p>Technologie laser DEKA Again Pro (Alexandrite &amp; Nd:YAG) pour une épilation durable, adaptée à tous types de peau. Zones traitées : visage, lèvres, menton, aisselles, corps entier.</p>
         </div>
@@ -663,7 +819,7 @@ footer .foot-logo{
       <div class="service-card">
         <div class="service-photo"><img src="images/soins-peau.jpg" alt="Soins de la peau et du visage"></div>
         <div class="service-body">
-          <h3>Soins de la peau &amp; Visage</h3>
+          <h3>Soins du Visage</h3>
           <button class="btn-details" onclick="openModal('modal-soins')">Détails</button>
           <p>Nettoyage médical profond, peelings et traitement des imperfections cutanées : cicatrices d'acné, hyperpigmentation.</p>
         </div>
@@ -767,26 +923,6 @@ footer .foot-logo{
   <img id="lightboxImg" src="" alt="Photo en plein écran">
 </div>
 
-<section class="section-wrap" id="apropos">
-  <div class="section-card">
-    <div class="section-head">
-      <span class="eyebrow">Qui sommes-nous</span>
-      <h2>À propos</h2>
-    </div>
-    <div class="about-grid">
-      <div class="about-photo">
-        <img src="images/clinique.jpg" alt="Renaissance Clinique - Rouiba">
-      </div>
-      <div class="about-text">
-        <span class="doctor-tag">Dr Asma Kessab</span>
-        <p>Située au cœur de Rouiba, à l'est d'Alger, Renaissance Clinique est un centre médical spécialisé en médecine esthétique, soins laser et dermatologie.</p>
-        <p>Sous la direction du Dr Asma Kessab, l'équipe accompagne chaque patient avec des protocoles médicaux rigoureux, des équipements de dernière génération et une approche personnalisée, pour des résultats naturels et sécurisés.</p>
-        <p>Les rendez-vous sont fortement recommandés avant tout déplacement.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section-wrap" id="contact">
   <div class="section-card">
     <div class="section-head">
@@ -800,7 +936,7 @@ footer .foot-logo{
           <span class="icon-circle">
             <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.4 0 .8-.2 1L6.6 10.8Z"/></svg>
           </span>
-          <a href="tel:<?= str_replace(' ', '', $tel_fixe) ?>"><?= $tel_fixe ?> (fixe) / <?= $tel_mobile ?> (mobile)</a>
+          <a href="tel:<?= str_replace(' ', '', $tel_fixe) ?>"><?= $tel_fixe ?></a>
         </div>
         <div class="contact-item">
           <span class="icon-circle">
@@ -836,7 +972,7 @@ footer .foot-logo{
       </div>
       <div class="map-frame">
         <iframe
-          src="https://www.google.com/maps?q=36.7397446,3.2821393&z=17&output=embed"
+          src="https://www.google.com/maps?q=36.7404826,3.0408721&z=17&output=embed"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen>
@@ -851,7 +987,7 @@ footer .foot-logo{
 <div class="modal-overlay" id="modal-epilation">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('modal-epilation')">&times;</button>
-    <h3>Épilation définitive au laser</h3>
+    <h3>Épilation Laser</h3>
     <p class="modal-sub">Technologie DEKA Again Pro (Alexandrite &amp; Nd:YAG)</p>
     <div class="modal-list">
       <div class="modal-item"><span class="dot"></span><span>Visage (lèvres, menton, joues)</span></div>
@@ -882,7 +1018,7 @@ footer .foot-logo{
 <div class="modal-overlay" id="modal-soins">
   <div class="modal-box">
     <button class="modal-close" onclick="closeModal('modal-soins')">&times;</button>
-    <h3>Soins de la peau &amp; Visage</h3>
+    <h3>Soins du Visage</h3>
     <p class="modal-sub">Protocoles médicaux adaptés à chaque type de peau</p>
     <div class="modal-list">
       <div class="modal-item"><span class="dot"></span><span>Nettoyage médical profond</span></div>
@@ -956,14 +1092,20 @@ footer .foot-logo{
 </div>
 
 <footer>
-  <span class="foot-logo">Renaissance Clinique</span>
-  &copy; <?= date("Y") ?> — Dr Asma Kessab — Tous droits réservés
+  <span class="foot-logo">Oumnia Clinic</span>
+  &copy; <?= date("Y") ?> — Dr Lynda Oumnia — Tous droits réservés
 </footer>
 
 <script>
 const navbar = document.getElementById('navbar');
+
+// Effet de scroll pour la navbar transparente
 window.addEventListener('scroll', () => {
-  if (window.scrollY > 40) navbar.style.boxShadow = '0 8px 30px rgba(28,19,21,0.15)';
+  if (window.scrollY > 60) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
 });
 
 function scrollGallery(direction){
