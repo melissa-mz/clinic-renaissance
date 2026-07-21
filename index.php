@@ -47,6 +47,7 @@ $adresse    = "Rouiba, Alger";
 
 *{ margin:0; padding:0; box-sizing:border-box; }
 html{ scroll-behavior:smooth; overflow-x:hidden; scroll-padding-top: 90px; }
+@media (max-width:720px){ html{ scroll-padding-top: 180px; } }
 body{
   font-family: var(--font-body);
   color: var(--text-dark);
@@ -121,39 +122,6 @@ img{ max-width:100%; display:block; }
   -ms-overflow-style:none;
 }
 .nav-links::-webkit-scrollbar{ display:none; }
-.nav-toggle{
-  display:none;
-  width:38px; height:38px;
-  border:none;
-  background:transparent;
-  cursor:pointer;
-  flex-direction:column;
-  justify-content:center;
-  align-items:center;
-  gap:6px;
-  flex-shrink:0;
-  z-index:1600;
-  padding:0;
-}
-.nav-toggle span{
-  display:block;
-  width:26px; height:2px;
-  background: var(--nav-text);
-  border-radius:2px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-}
-.nav-toggle.active span:nth-child(1){ transform:translateY(8px) rotate(45deg); }
-.nav-toggle.active span:nth-child(2){ opacity:0; }
-.nav-toggle.active span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); }
-.nav-overlay{
-  display:none;
-  position:fixed; inset:0;
-  background: rgba(28,19,21,0.45);
-  z-index:1400;
-  opacity:0;
-  transition: opacity 0.3s ease;
-}
-.nav-overlay.active{ display:block; opacity:1; }
 .nav-links a{
   font-size:0.86rem;
   font-weight:500;
@@ -379,7 +347,40 @@ img{ max-width:100%; display:block; }
   overflow:hidden;
   box-shadow: 0 12px 26px rgba(110,20,35,0.08);
 }
-.gallery-item img{ width:100%; height:340px; object-fit:cover; display:block; }
+.gallery-item img{ width:100%; height:340px; object-fit:cover; display:block; cursor:pointer; transition: transform 0.4s ease; }
+.gallery-item img:hover{ transform:scale(1.03); }
+
+.lightbox-overlay{
+  display:none;
+  position:fixed; inset:0;
+  background: rgba(17,10,11,0.94);
+  z-index:3000;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.lightbox-overlay.active{ display:flex; }
+.lightbox-overlay img{
+  max-width:92vw;
+  max-height:88vh;
+  border-radius:16px;
+  object-fit:contain;
+  box-shadow: 0 30px 70px rgba(0,0,0,0.5);
+}
+.lightbox-close{
+  position:absolute;
+  top:22px; right:22px;
+  width:46px; height:46px;
+  border-radius:50%;
+  background: rgba(255,255,255,0.12);
+  border:1px solid rgba(255,255,255,0.25);
+  color: var(--white);
+  font-size:1.4rem;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  transition: background 0.3s ease;
+}
+.lightbox-close:hover{ background: rgba(255,255,255,0.25); }
 
 .gallery-arrow{
   position:absolute;
@@ -536,30 +537,29 @@ footer .foot-logo{
 }
 
 @media (max-width:720px){
-  .navbar{ padding:14px 4%; gap:10px; align-items:center; flex-wrap:nowrap; }
-  .nav-toggle{ display:flex; }
-  .nav-links{
-    position:fixed;
-    top:0; right:-100%;
-    height:100vh;
-    width:76%;
-    max-width:320px;
-    background: var(--nav-beige);
+  .navbar{
     flex-direction:column;
-    align-items:flex-start;
-    justify-content:center;
-    gap:26px;
-    padding:40px 38px;
-    box-shadow:-14px 0 40px rgba(28,19,21,0.2);
-    transition: right 0.4s ease;
-    overflow-x:visible;
-    z-index:1500;
+    align-items:center;
+    gap:14px;
+    padding:16px 5% 16px;
+    height:auto;
   }
-  .nav-links.active{ right:0; }
-  .nav-links a{ font-size:1.05rem; letter-spacing:0.02em; }
-  .nav-cta{ margin-top:6px; }
-  .brand-signature{ font-size:1.7rem; }
-  .brand-logo-img{ width:40px; height:40px; }
+  .brand-signature{ font-size:1.9rem; flex:none; }
+  .brand-logo-img{ width:46px; height:46px; }
+  .hero{ padding-top:200px; }
+  .nav-links{
+    display:flex;
+    flex-direction:row;
+    flex-wrap:wrap;
+    justify-content:center;
+    align-items:center;
+    gap:10px 18px;
+    width:100%;
+    overflow-x:visible;
+    padding:0;
+  }
+  .nav-links a{ font-size:0.82rem; }
+  .nav-cta{ padding:8px 18px; font-size:0.78rem; }
   .hero-text h1{ font-size:2.4rem; }
   .section-card{ padding:46px 6%; border-radius:24px; }
   .section-head h2{ font-size:1.7rem; }
@@ -567,8 +567,17 @@ footer .foot-logo{
   .hero-video-block video{ width:100%; height:360px; }
   .hero-video-block::before{ border-radius:36px; }
   .hero-video-block::after{ width:80px; height:80px; }
-  .gallery-item{ flex:0 0 260px; }
-  .gallery-item img{ height:280px; }
+
+  /* Galerie : une seule photo centrée, plein écran au clic */
+  .gallery-track{
+    padding:0 8%;
+    scroll-snap-type:x mandatory;
+  }
+  .gallery-item{ flex:0 0 84%; scroll-snap-align:center; }
+  .gallery-item img{ height:320px; }
+  .gallery-arrow{ width:40px; height:40px; }
+  .gallery-arrow.prev{ left:2px; }
+  .gallery-arrow.next{ right:2px; }
 }
 
 @media (prefers-reduced-motion: reduce){
@@ -576,9 +585,13 @@ footer .foot-logo{
 }
 
 @media (max-width:400px){
-  .brand-signature{ font-size:1.3rem; gap:8px; }
-  .brand-logo-img{ width:32px; height:32px; }
-  .navbar{ padding:12px 4%; }
+  .brand-signature{ font-size:1.4rem; gap:8px; }
+  .brand-logo-img{ width:36px; height:36px; }
+  .navbar{ padding:14px 4%; }
+  .nav-links{ gap:8px 12px; }
+  .nav-links a{ font-size:0.76rem; }
+  .gallery-item{ flex:0 0 88%; }
+  .gallery-item img{ height:280px; }
 }
 
 </style>
@@ -590,10 +603,6 @@ footer .foot-logo{
     <img src="images/logo.jpg" alt="Renaissance Clinique" class="brand-logo-img">
     <span class="brand-text"><span class="word-dark">Renaissance</span> <span class="word-green">Clinique</span></span>
   </a>
-  <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
-    <span></span><span></span><span></span>
-  </button>
-  <div class="nav-overlay" id="navOverlay"></div>
   <ul class="nav-links" id="navLinks">
     <li><a href="#accueil">Accueil</a></li>
     <li><a href="#services">Services</a></li>
@@ -738,19 +747,25 @@ footer .foot-logo{
       <button class="gallery-arrow prev" onclick="scrollGallery(-1)" aria-label="Précédent">&#8249;</button>
 
       <div class="gallery-track" id="galleryTrack">
-        <div class="gallery-item"><img src="images/img1.jpg" alt="Résultat 1"></div>
-        <div class="gallery-item"><img src="images/img2.jpg" alt="Résultat 2"></div>
-        <div class="gallery-item"><img src="images/img3.jpg" alt="Résultat 3"></div>
-        <div class="gallery-item"><img src="images/img4.jpg" alt="Résultat 4"></div>
-        <div class="gallery-item"><img src="images/img5.jpg" alt="Résultat 5"></div>
-        <div class="gallery-item"><img src="images/img6.jpg" alt="Résultat 6"></div>
-        <div class="gallery-item"><img src="images/img7.jpg" alt="Résultat 7"></div>
+        <div class="gallery-item"><img src="images/img1.jpg" alt="Résultat 1" onclick="openLightbox('images/img1.jpg')"></div>
+        <div class="gallery-item"><img src="images/img2.jpg" alt="Résultat 2" onclick="openLightbox('images/img2.jpg')"></div>
+        <div class="gallery-item"><img src="images/img3.jpg" alt="Résultat 3" onclick="openLightbox('images/img3.jpg')"></div>
+        <div class="gallery-item"><img src="images/img4.jpg" alt="Résultat 4" onclick="openLightbox('images/img4.jpg')"></div>
+        <div class="gallery-item"><img src="images/img5.jpg" alt="Résultat 5" onclick="openLightbox('images/img5.jpg')"></div>
+        <div class="gallery-item"><img src="images/img6.jpg" alt="Résultat 6" onclick="openLightbox('images/img6.jpg')"></div>
+        <div class="gallery-item"><img src="images/img7.jpg" alt="Résultat 7" onclick="openLightbox('images/img7.jpg')"></div>
       </div>
 
       <button class="gallery-arrow next" onclick="scrollGallery(1)" aria-label="Suivant">&#8250;</button>
     </div>
   </div>
 </section>
+
+<!-- ============ LIGHTBOX GALERIE (plein écran) ============ -->
+<div class="lightbox-overlay" id="lightboxOverlay">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Fermer">&times;</button>
+  <img id="lightboxImg" src="" alt="Photo en plein écran">
+</div>
 
 <section class="section-wrap" id="apropos">
   <div class="section-card">
@@ -951,34 +966,21 @@ window.addEventListener('scroll', () => {
   if (window.scrollY > 40) navbar.style.boxShadow = '0 8px 30px rgba(28,19,21,0.15)';
 });
 
-const navToggle = document.getElementById('navToggle');
-const navLinks = document.getElementById('navLinks');
-const navOverlay = document.getElementById('navOverlay');
-
-function openMenu(){
-  navLinks.classList.add('active');
-  navOverlay.classList.add('active');
-  navToggle.classList.add('active');
-  navToggle.setAttribute('aria-expanded', 'true');
-  document.body.style.overflow = 'hidden';
-}
-function closeMenu(){
-  navLinks.classList.remove('active');
-  navOverlay.classList.remove('active');
-  navToggle.classList.remove('active');
-  navToggle.setAttribute('aria-expanded', 'false');
-  document.body.style.overflow = '';
-}
-navToggle.addEventListener('click', () => {
-  navLinks.classList.contains('active') ? closeMenu() : openMenu();
-});
-navOverlay.addEventListener('click', closeMenu);
-navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-
 function scrollGallery(direction){
   const track = document.getElementById('galleryTrack');
   const cardWidth = track.querySelector('.gallery-item').offsetWidth + 26;
   track.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+}
+
+function openLightbox(src){
+  const overlay = document.getElementById('lightboxOverlay');
+  document.getElementById('lightboxImg').src = src;
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightboxOverlay').classList.remove('active');
+  document.body.style.overflow = '';
 }
 
 function openModal(id){
@@ -994,6 +996,13 @@ document.querySelectorAll('.modal-overlay').forEach(overlay => {
   overlay.addEventListener('click', (e) => {
     if (e.target === overlay) closeModal(overlay.id);
   });
+});
+
+document.getElementById('lightboxOverlay').addEventListener('click', (e) => {
+  if (e.target.id === 'lightboxOverlay') closeLightbox();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
 });
 </script>
 </body>
